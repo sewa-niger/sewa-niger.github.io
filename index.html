@@ -23,7 +23,7 @@ h2{font-size:clamp(32px,4.2vw,48px)}p{margin:0;max-width:62ch}a{color:inherit}
 .band{padding:clamp(48px,6vw,88px) max(5vw,16px,calc((100vw - 1240px)/2))}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 22px;border:0;border-radius:6px;background:var(--o);color:#fff;font:700 17px/1.2 Roboto,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:#b23009}.btn.w{background:#fff;color:var(--n)}.btn.w:hover{background:var(--warm)}
-.btn.wa{background:#0f7a43}.btn.wa:hover{background:#0b6136}
+.btn:disabled{opacity:.4;cursor:default}.btn.wa{background:#0f7a43}.btn.wa:hover{background:#0b6136}
 svg.i{width:22px;height:22px;flex:none;fill:currentColor}
 :focus-visible{outline:3px solid var(--a);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -47,15 +47,15 @@ svg.i{width:22px;height:22px;flex:none;fill:currentColor}
 <style>
 .top{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:26px;background:#fff;padding:8px max(5vw,16px,calc((100vw - 1240px)/2));box-shadow:0 1px 0 #262b7a22}
 .top>a:first-child{flex:none;line-height:0}.top .logo{width:clamp(138px,15vw,178px);height:auto}
-nav{display:flex;gap:26px;margin-inline-start:auto}nav a{padding:12px 0;text-decoration:none;font-weight:500}nav a:hover{color:var(--o)}
+nav{display:flex;gap:24px;margin-inline-start:auto}nav a{padding:12px 0;text-decoration:none;font-weight:500}nav a:hover{color:var(--o)}
 #mn{display:none}.top .btn{min-height:46px;padding:8px 16px;white-space:nowrap}
-@media(max-width:920px){.top{gap:10px}#mn{display:grid;place-items:center;width:46px;height:46px;border:0;background:none;color:var(--n);cursor:pointer}.top .btn{margin-inline-start:auto}
+@media(max-width:1080px){.top{gap:10px}#mn{display:grid;place-items:center;width:46px;height:46px;border:0;background:none;color:var(--n);cursor:pointer}.top .btn{margin-inline-start:auto}
 nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;flex-direction:column;gap:0;padding:4px 16px 14px;box-shadow:0 14px 24px #14174a33}nav.on{display:flex}nav a{padding:13px 4px;border-top:1px solid #262b7a1f}}
 @media(max-width:400px){.top .btn span{display:none}}
 </style>
 <header class="top">
   <a href="#accueil" aria-label="SEWA, accueil"><svg class="logo" viewBox="25 15 1525 440" role="img" aria-label="SEWA, West African Services and Equipments"><use href="#lg"/><use href="#ln" fill="#262b7a"/></svg></a>
-  <nav id="nav"><a href="#location">Location</a><a href="#vente">Vente</a><a href="#services">Services</a><a href="#demande">Faire une demande</a><a href="#contact">Contact</a></nav>
+  <nav id="nav"><a href="#vehicules">Nos véhicules</a><a href="#location">Location</a><a href="#vente">Vente</a><a href="#services">Services</a><a href="#demande">Faire une demande</a><a href="#contact">Contact</a></nav>
   <a class="btn wa" href="https://wa.me/22799075540" aria-label="Écrire à SEWA sur WhatsApp"><svg class="i"><use href="#wa"/></svg><span>WhatsApp</span></a>
   <button id="mn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M3 7H23M3 13H23M3 19H23"/></svg></button>
 </header>
@@ -127,6 +127,32 @@ nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;flex-direct
     <svg viewBox="0 0 250 102" color="#fff" aria-hidden="true"><use href="#pickup"/></svg>
   </article>
 </section>
+
+<style>
+.nv{background:#f1f4fb}.nv>p{margin-top:12px}
+.nv .gr{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+.nv li{display:flex;flex-direction:column;gap:14px}
+.nv .ph{position:relative;display:block;width:100%;padding:0;border:0;border-radius:8px;overflow:hidden;background:#d5dceb;cursor:zoom-in}
+.nv .ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.nv .ph span{position:absolute;right:10px;bottom:10px;padding:5px 11px;border-radius:5px;background:#14174ae6;color:#fff;font:500 15px/1.3 Roboto,sans-serif}
+.nv h3{font-size:22px}.nv li p{margin-top:5px}.nv li .btn{align-self:flex-start;margin-top:auto;background:var(--n)}.nv li .btn:hover{background:var(--d)}
+#vis{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0f1238;color:#fff}#vis[open]{display:flex;flex-direction:column}
+#vis::backdrop{background:#0f1238}
+#vis header,#vis footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(16px,3vw);background:none;color:#fff}
+#vis h3{font-size:20px}#vn{font-variant-numeric:tabular-nums}
+#vs{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#vs::-webkit-scrollbar{display:none}
+#vs img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+@media(max-width:920px){.nv .gr{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.nv .gr{grid-template-columns:1fr}.nv li .btn{align-self:stretch}#vis .btn{padding-inline:15px}}
+</style>
+<section class="band nv" id="vehicules">
+  <h2>Nos véhicules</h2><p>Touchez une photo pour l’agrandir. Disponibilités et tarifs vous sont communiqués en réponse à votre demande.</p>
+  <ul class="gr" id="gr"></ul>
+</section>
+<dialog id="vis" aria-labelledby="vt">
+  <header><h3 id="vt"></h3><button class="btn w" id="vx" type="button">Fermer</button></header>
+  <div id="vs" tabindex="0" aria-label="Photos du véhicule"></div>
+  <footer><button class="btn w" id="vp" type="button">Précédente</button><span id="vn" aria-live="polite"></span><button class="btn w" id="vq" type="button">Suivante</button></footer>
+</dialog>
 
 <style>
 .types p{margin-top:12px}.park{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 40px;margin-top:34px}
@@ -226,13 +252,26 @@ footer{background:var(--d);color:#d6def8;padding:32px max(5vw,16px,calc((100vw -
 const $=i=>document.getElementById(i),TEL='22799075540',MAIL='sewa.agency18@gmail.com';
 const TYPES=[['citadine','Citadine','#d63f14',200,92],['berline','Berline','#262b7a',230,92],['suv','4x4 et SUV','#f39a1c',230,102],['pickup','Pick-up','#1f78b8',250,102],['minibus','Minibus','#e9edf8',262,112],['camion','Camion','#f39a1c',412,124]];
 const SERV=[['Logistique et transport','Acheminement de vos biens, marchandises et équipements.'],['Commerce général','Dites-nous le produit ou l’équipement recherché, nous étudions votre demande.'],['Assistance routière','Une panne ou un incident en route ? Appelez-nous avec votre position.'],['Génie civil et entretien des maisons','Travaux de construction et entretien de votre habitation.'],['Interprétation et traduction','Pour vos réunions, vos déplacements et vos documents.'],['Sécurité','Surveillance de vos locaux et de vos biens.'],['Change','Renseignez-vous auprès de nous sur les devises.'],['Autre prestation','Un besoin qui n’est pas dans la liste ? Décrivez-le nous.']];
+// Véhicules en photo : [fichier dans photos/, nombre de photos, nom, description, type]
+const VEH=[['land-cruiser-noir',4,'Toyota Land Cruiser','Noir, calandre GR','4x4 et SUV'],['land-cruiser-chrome',1,'Toyota Land Cruiser','Noir, calandre chromée','4x4 et SUV'],['prado-gris',4,'Toyota Land Cruiser Prado','Gris foncé','4x4 et SUV'],['prado-blanc',1,'Toyota Land Cruiser Prado','Blanc','4x4 et SUV'],['lexus-gx460',3,'Lexus GX 460','Beige métallisé','4x4 et SUV'],['4runner-gris',1,'Toyota 4Runner','Gris','4x4 et SUV'],['hilux-blanc',2,'Toyota Hilux double cabine','Blanc','Pick-up'],['hilux-snorkel',3,'Toyota Hilux double cabine','Blanc, avec snorkel','Pick-up'],['camry-grise',1,'Toyota Camry','Gris argent','Berline']];
 const HOR=[['Dimanche'],['Lundi',510,1200],['Mardi',510,1200],['Mercredi',510,1200],['Jeudi',510,1200],['Vendredi',510,1200],['Samedi',600,1200]];
 
+$('gr').innerHTML=VEH.map(([f,n,m,d,t],i)=>`<li><button type="button" class="ph" data-p="${i}" aria-label="Agrandir : ${m}, ${d}"><img src="photos/${f}-mini.jpg" alt="${m}, ${d}" width="720" height="540" loading="lazy">${n>1?`<span>${n} photos</span>`:''}</button><div><h3>${m}</h3><p>${d}</p></div><button type="button" class="btn" data-t="${t}" data-m="${m} (${d})">Demander ce véhicule</button></li>`).join('');
 $('park').innerHTML=TYPES.map(([k,n,c,w,h])=>`<button type="button" data-t="${n}"><svg viewBox="0 0 ${w} ${h}" color="${c}" aria-hidden="true" preserveAspectRatio="xMinYMax meet"><use href="#${k}"/></svg><span><b>${n}</b><i>Demander</i></span></button>`).join('');
 $('sl').innerHTML=SERV.map(([n,d])=>`<li><div><h3>${n}</h3><p>${d}</p></div><a href="#demande" data-v="${n}" aria-label="Demander : ${n}">Demander</a></li>`).join('');
 $('typ').insertAdjacentHTML('beforeend',TYPES.map(t=>`<option>${t[1]}</option>`).join(''));
 $('svc').innerHTML=SERV.map(s=>`<option>${s[0]}</option>`).join('');
 
+const vs=$('vs'),nb=()=>vs.children.length,pos=()=>Math.round(vs.scrollLeft/vs.clientWidth)||0;
+const num=()=>{$('vn').textContent=nb()>1?`${pos()+1} / ${nb()}`:'';$('vp').disabled=pos()===0;$('vq').disabled=pos()>=nb()-1};
+const aller=d=>vs.scrollTo({left:(pos()+d)*vs.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('gr').addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(!p)return;const [f,n,m,d]=VEH[p.dataset.p];
+  $('vt').textContent=m;vs.innerHTML=Array.from({length:n},(_,i)=>`<img src="photos/${f}-${i+1}.jpg" alt="${m}, ${d}, photo ${i+1}">`).join('');
+  $('vp').style.visibility=$('vq').style.visibility=n>1?'':'hidden';$('vis').showModal();document.documentElement.style.overflow='hidden';vs.scrollLeft=0;num()});
+vs.addEventListener('scroll',num);$('vp').addEventListener('click',()=>aller(-1));$('vq').addEventListener('click',()=>aller(1));$('vx').addEventListener('click',()=>$('vis').close());
+$('vis').addEventListener('close',()=>document.documentElement.style.overflow='');
+$('vis').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();aller(d)}});
+let auto='';
 const v=i=>$(i).value.trim(),fr=d=>d.split('-').reverse().join('/');
 const maj=()=>{
   const b=document.querySelector('[name=b]:checked').value,l=[];
@@ -257,7 +296,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('[data-b],[data-t],[data-v]');if(!a)return;
   if(a.dataset.b)pick(a.dataset.b);
   if(a.dataset.v){pick('service');$('svc').value=a.dataset.v;fire($('svc'))}
-  if(a.dataset.t){if($('b-service').checked)pick('louer');$('typ').value=a.dataset.t;fire($('typ'));$('demande').scrollIntoView()}
+  if(a.dataset.t){if($('b-service').checked)pick('louer');$('typ').value=a.dataset.t;if(a.dataset.m||v('mar')===auto)$('mar').value=auto=a.dataset.m||'';fire($('typ'));$('demande').scrollIntoView()}
 });
 $('cop').addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText($('msg').textContent)}catch{ok=false;const r=document.createRange();r.selectNodeContents($('msg'));getSelection().removeAllRanges();getSelection().addRange(r)}
   $('cop').textContent=ok?'Message copié':'Message sélectionné, copiez-le';setTimeout(()=>$('cop').textContent='Copier le message',2500)});
