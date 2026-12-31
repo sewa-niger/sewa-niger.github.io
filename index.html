@@ -42,13 +42,13 @@ svg.i{width:22px;height:22px;flex:none;fill:currentColor}
 .top>a:first-child{flex:none;line-height:0}.top .logo{width:clamp(138px,15vw,178px);height:auto}
 nav{display:flex;gap:24px;margin-inline-start:auto}nav a{padding:12px 0;text-decoration:none;font-weight:500}nav a:hover{color:var(--o)}
 #mn{display:none}.top .btn{min-height:46px;padding:8px 16px;white-space:nowrap}
-@media(max-width:1080px){.top{gap:10px}#mn{display:grid;place-items:center;width:46px;height:46px;border:0;background:none;color:var(--n);cursor:pointer}.top .btn{margin-inline-start:auto}
+@media(max-width:1230px){.top{gap:10px}#mn{display:grid;place-items:center;width:46px;height:46px;border:0;background:none;color:var(--n);cursor:pointer}.top .btn{margin-inline-start:auto}
 nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;flex-direction:column;gap:0;padding:4px 16px 14px;box-shadow:0 14px 24px #14174a33}nav.on{display:flex}nav a{padding:13px 4px;border-top:1px solid #262b7a1f}}
 @media(max-width:400px){.top .btn span{display:none}}
 </style>
 <header class="top">
   <a href="#accueil" aria-label="SEWA, accueil"><svg class="logo" viewBox="25 15 1525 440" role="img" aria-label="SEWA, West African Services and Equipments"><use href="#lg"/><use href="#ln" fill="#262b7a"/></svg></a>
-  <nav id="nav"><a href="#vehicules">Nos véhicules</a><a href="#location">Location</a><a href="#vente">Vente</a><a href="#services">Services</a><a href="#demande">Faire une demande</a><a href="#contact">Contact</a></nav>
+  <nav id="nav"><a href="#vehicules">Nos véhicules</a><a href="#location">Location</a><a href="#vente">Vente</a><a href="#porte-chars">Porte-chars</a><a href="#services">Services</a><a href="#demande">Faire une demande</a><a href="#contact">Contact</a></nav>
   <a class="btn wa" href="https://wa.me/22799075540" aria-label="Écrire à SEWA sur WhatsApp"><svg class="i"><use href="#wa"/></svg><span>WhatsApp</span></a>
   <button id="mn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M3 7H23M3 13H23M3 19H23"/></svg></button>
 </header>
@@ -71,13 +71,14 @@ nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;flex-direct
     <div class="go"><a class="btn" href="#demande" data-b="louer">Louer un véhicule</a><a class="btn w" href="#demande" data-b="acheter">Acheter un véhicule</a></div>
   </div>
   <figure class="dia" id="dia">
-      <img class=on src="photos/land-cruiser-noir-1.jpg" alt="Toyota Land Cruiser" width="1080" height="810" fetchpriority=high>
+      <img class=on src="photos/porte-char-mini.jpg" alt="Porte-chars" width="640" height="480" fetchpriority=high>
+      <img src="photos/land-cruiser-noir-1.jpg" alt="Toyota Land Cruiser" width="1080" height="810">
       <img src="photos/prado-gris-1.jpg" alt="Toyota Land Cruiser Prado" width="1080" height="810" loading=lazy>
       <img src="photos/hilux-blanc-1.jpg" alt="Toyota Hilux double cabine" width="1080" height="810" loading=lazy>
       <img src="photos/lexus-gx460-1.jpg" alt="Lexus GX 460" width="1080" height="810" loading=lazy>
       <img src="photos/4runner-gris-1.jpg" alt="Toyota 4Runner" width="1080" height="810" loading=lazy>
       <img src="photos/prado-blanc-1.jpg" alt="Toyota Land Cruiser Prado" width="1080" height="810" loading=lazy>
-    <figcaption><span id="dn">Toyota Land Cruiser</span><button type="button" id="dp">Pause</button></figcaption>
+    <figcaption><span id="dn">Porte-chars</span><button type="button" id="dp">Pause</button></figcaption>
   </figure>
 </section>
 
@@ -113,6 +114,25 @@ nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;flex-direct
     <a class="btn" href="#demande" data-b="acheter">Demander un véhicule</a>
     <img src="photos/hilux-snorkel-2.jpg" alt="Toyota Hilux double cabine blanc" width="1080" height="810" loading="lazy">
   </article>
+</section>
+
+<style>
+.pc{background:var(--d);color:#fff}.pc .un{display:grid;grid-template-columns:minmax(0,1.350fr) minmax(0,1fr);gap:28px clamp(28px,4.500vw,64px);align-items:center}
+.pc button.ph{position:relative;display:block;width:100%;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--n);cursor:zoom-in}.pc .ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.pc .ph span{position:absolute;right:10px;bottom:10px;padding:5px 11px;border-radius:5px;background:#14174ae6;color:#fff;font:500 15px/1.3 Roboto,sans-serif}
+.pc .un p{font-size:19px;margin:16px 0 24px}.pc ul{list-style:none;margin:clamp(36px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(28px,4.500vw,64px)}
+.pc li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}.pc h3{font-size:24px}.pc li p{color:#d6def8;margin:8px 0 16px}
+@media(max-width:1000px){.pc li{grid-template-columns:1fr;align-content:start}}@media(max-width:760px){.pc .un,.pc ul{grid-template-columns:1fr}}
+</style>
+<section class="band pc" id="porte-chars">
+  <div class="un">
+    <button type="button" class="ph" data-p="9" aria-label="Agrandir : porte-chars"><img src="photos/porte-char-mini.jpg" alt="Porte-chars à rampes stationnés, avec leurs tracteurs" width="640" height="480" loading="lazy"><span>2 photos</span></button>
+    <div><h2>Porte-chars pour vos convois et engins</h2><p>Transport d’engins, de véhicules et de charges lourdes sur remorques surbaissées à rampes. Indiquez-nous la charge, le lieu de départ et la destination.</p><button type="button" class="btn" data-t="Porte-char" data-m="">Demander un porte-char</button></div>
+  </div>
+  <ul>
+    <li><button type="button" class="ph" data-p="10" aria-label="Agrandir : chargeuse compacte"><img src="photos/chargeuse-mini.jpg" alt="Chargeuse compacte rouge avec son godet" width="720" height="540" loading="lazy"><span>2 photos</span></button><div><h3>Chargeuse compacte</h3><p>Avec godet ou fourches à palettes.</p><button type="button" class="btn w" data-t="Chargeuse compacte" data-m="">Demander</button></div></li>
+    <li><button type="button" class="ph" data-p="11" aria-label="Agrandir : conteneurs frigorifiques"><img src="photos/conteneur-mini.jpg" alt="Conteneurs frigorifiques blancs" width="720" height="540" loading="lazy"></button><div><h3>Conteneurs frigorifiques</h3><p>Dites-nous la taille et l’usage prévu.</p><button type="button" class="btn w" data-t="Conteneur frigorifique" data-m="">Demander</button></div></li>
+  </ul>
 </section>
 
 <style>
@@ -164,7 +184,7 @@ nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;flex-direct
 </style>
 <section class="band serv" id="services">
   <div class="hd"><div><h2>Logistique, commerce général et prestations de services</h2><p>Nous transportons vos biens et marchandises en toute sécurité, et prenons en charge les services autour de vos activités.</p></div>
-  <img src="photos/logistique.jpg" alt="Camion de transport de marchandises" width="1200" height="675" loading="lazy"></div>
+  <img src="photos/logistique.jpg" alt="Convoi de camions chargés sur la route" width="738" height="415" loading="lazy"></div>
   <ul id="sl"></ul>
 </section>
 
@@ -233,11 +253,9 @@ footer{background:var(--d);color:#d6def8;padding:32px max(5vw,16px,calc((100vw -
   <div><h2>Horaires</h2><table id="hor"><tbody></tbody></table></div>
 </section>
 <footer><svg viewBox="25 15 1525 440" role="img" aria-label="SEWA"><use href="#lg"/><use href="#ln" fill="#fff"/></svg><div><a href="#location">Location</a><a href="#vente">Vente</a><a href="#services">Services</a><a href="#contact">Contact</a></div><div>© <span id="an">2026</span> SEWA, Niamey</div>
-  <details><summary>Crédits photos</summary><p>Les photos de la citadine, du minibus, du camion et de la section Logistique sont des illustrations : elles ne montrent pas des véhicules de SEWA. Images recadrées, plaques floutées, inscription retirée sur le minibus.</p><ul>
+  <details><summary>Crédits photos</summary><p>Les photos de la citadine et du minibus sont des illustrations : elles ne montrent pas des véhicules de SEWA. Images recadrées, plaques floutées, inscription retirée sur le minibus.</p><ul>
     <li>Citadine : <a href="https://commons.wikimedia.org/wiki/File:2012_Toyota_Yaris_(NCP131R)_YRX_5-door_hatchback_(2015-06-18)_01.jpg">OSX</a>, domaine public</li>
-    <li>Minibus : <a href="https://commons.wikimedia.org/wiki/File:DOM_Las_Terrenas,_Calle_Mariano_Vanderhorst_0006.jpg">-wuppertaler</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a></li>
-    <li>Camion : <a href="https://commons.wikimedia.org/wiki/File:Niger,_Dosso_(63),_RN1,_street_scene.jpg">NigerTZai</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a></li>
-    <li>Logistique : <a href="https://commons.wikimedia.org/wiki/File:Niger,_Route_Nationale_No.1_(2).jpg">NigerTZai</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a></li></ul></details></footer>
+    <li>Minibus : <a href="https://commons.wikimedia.org/wiki/File:DOM_Las_Terrenas,_Calle_Mariano_Vanderhorst_0006.jpg">-wuppertaler</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a></li></ul></details></footer>
 
 <script>
 {
@@ -245,19 +263,21 @@ const $=i=>document.getElementById(i),TEL='22799075540',MAIL='sewa.agency18@gmai
 const TYPES=[['type-citadine','Citadine'],['camry-grise-mini','Berline'],['4runner-gris-mini','4x4 et SUV'],['hilux-snorkel-mini','Pick-up'],['type-minibus','Minibus'],['type-camion','Camion']];
 const SERV=[['Logistique et transport','Acheminement de vos biens, marchandises et équipements.'],['Commerce général','Dites-nous le produit ou l’équipement recherché, nous étudions votre demande.'],['Assistance routière','Une panne ou un incident en route ? Appelez-nous avec votre position.'],['Génie civil et entretien des maisons','Travaux de construction et entretien de votre habitation.'],['Interprétation et traduction','Pour vos réunions, vos déplacements et vos documents.'],['Sécurité','Surveillance de vos locaux et de vos biens.'],['Change','Renseignez-vous auprès de nous sur les devises.'],['Autre prestation','Un besoin qui n’est pas dans la liste ? Décrivez-le nous.']];
 // Véhicules en photo : [fichier dans photos/, nombre de photos, nom, description, type]
-const VEH=[['land-cruiser-noir',4,'Toyota Land Cruiser','Noir, calandre GR','4x4 et SUV'],['land-cruiser-chrome',1,'Toyota Land Cruiser','Noir, calandre chromée','4x4 et SUV'],['prado-gris',4,'Toyota Land Cruiser Prado','Gris foncé','4x4 et SUV'],['prado-blanc',1,'Toyota Land Cruiser Prado','Blanc','4x4 et SUV'],['lexus-gx460',3,'Lexus GX 460','Beige métallisé','4x4 et SUV'],['4runner-gris',1,'Toyota 4Runner','Gris','4x4 et SUV'],['hilux-blanc',2,'Toyota Hilux double cabine','Blanc','Pick-up'],['hilux-snorkel',3,'Toyota Hilux double cabine','Blanc, avec snorkel','Pick-up'],['camry-grise',1,'Toyota Camry','Gris argent','Berline']];
+const VEH=[['land-cruiser-noir',4,'Toyota Land Cruiser','Noir, calandre GR','4x4 et SUV'],['land-cruiser-chrome',1,'Toyota Land Cruiser','Noir, calandre chromée','4x4 et SUV'],['prado-gris',4,'Toyota Land Cruiser Prado','Gris foncé','4x4 et SUV'],['prado-blanc',1,'Toyota Land Cruiser Prado','Blanc','4x4 et SUV'],['lexus-gx460',3,'Lexus GX 460','Beige métallisé','4x4 et SUV'],['4runner-gris',1,'Toyota 4Runner','Gris','4x4 et SUV'],['hilux-blanc',2,'Toyota Hilux double cabine','Blanc','Pick-up'],['hilux-snorkel',3,'Toyota Hilux double cabine','Blanc, avec snorkel','Pick-up'],['camry-grise',1,'Toyota Camry','Gris argent','Berline'],
+// Section porte-chars (les numéros data-p du HTML suivent cet ordre)
+['porte-char',2,'Porte-chars','Remorques surbaissées à rampes'],['chargeuse',2,'Chargeuse compacte','Godet ou fourches'],['conteneur',1,'Conteneurs frigorifiques','Blancs']];
 const HOR=[['Dimanche'],['Lundi',510,1200],['Mardi',510,1200],['Mercredi',510,1200],['Jeudi',510,1200],['Vendredi',510,1200],['Samedi',600,1200]];
 
-$('gr').innerHTML=VEH.map(([f,n,m,d,t],i)=>`<li><button type="button" class="ph" data-p="${i}" aria-label="Agrandir : ${m}, ${d}"><img src="photos/${f}-mini.jpg" alt="${m}, ${d}" width="720" height="540" loading="lazy">${n>1?`<span>${n} photos</span>`:''}</button><div><h3>${m}</h3><p>${d}</p></div><button type="button" class="btn" data-t="${t}" data-m="${m} (${d})">Demander ce véhicule</button></li>`).join('');
+$('gr').innerHTML=VEH.slice(0,9).map(([f,n,m,d,t],i)=>`<li><button type="button" class="ph" data-p="${i}" aria-label="Agrandir : ${m}, ${d}"><img src="photos/${f}-mini.jpg" alt="${m}, ${d}" width="720" height="540" loading="lazy">${n>1?`<span>${n} photos</span>`:''}</button><div><h3>${m}</h3><p>${d}</p></div><button type="button" class="btn" data-t="${t}" data-m="${m} (${d})">Demander ce véhicule</button></li>`).join('');
 $('park').innerHTML=TYPES.map(([f,n])=>`<button type="button" data-t="${n}"><img src="photos/${f}.jpg" alt="" width="720" height="540" loading="lazy"><span><b>${n}</b><i>Demander</i></span></button>`).join('');
 $('sl').innerHTML=SERV.map(([n,d])=>`<li><div><h3>${n}</h3><p>${d}</p></div><a href="#demande" data-v="${n}" aria-label="Demander : ${n}">Demander</a></li>`).join('');
-$('typ').insertAdjacentHTML('beforeend',TYPES.map(t=>`<option>${t[1]}</option>`).join(''));
+$('typ').insertAdjacentHTML('beforeend',[...TYPES.map(t=>t[1]),'Porte-char','Chargeuse compacte','Conteneur frigorifique'].map(t=>`<option>${t}</option>`).join(''));
 $('svc').innerHTML=SERV.map(s=>`<option>${s[0]}</option>`).join('');
 
 const vs=$('vs'),nb=()=>vs.children.length,pos=()=>Math.round(vs.scrollLeft/vs.clientWidth)||0;
 const num=()=>{$('vn').textContent=nb()>1?`${pos()+1} / ${nb()}`:'';$('vp').disabled=pos()===0;$('vq').disabled=pos()>=nb()-1};
 const aller=d=>vs.scrollTo({left:(pos()+d)*vs.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-$('gr').addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(!p)return;const [f,n,m,d]=VEH[p.dataset.p];
+document.addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(!p)return;const [f,n,m,d]=VEH[p.dataset.p];
   $('vt').textContent=m;vs.innerHTML=Array.from({length:n},(_,i)=>`<img src="photos/${f}-${i+1}.jpg" alt="${m}, ${d}, photo ${i+1}">`).join('');
   $('vp').style.visibility=$('vq').style.visibility=n>1?'':'hidden';$('vis').showModal();document.documentElement.style.overflow='hidden';vs.scrollLeft=0;num()});
 vs.addEventListener('scroll',num);$('vp').addEventListener('click',()=>aller(-1));$('vq').addEventListener('click',()=>aller(1));$('vx').addEventListener('click',()=>$('vis').close());
